@@ -12,4 +12,4 @@ Install Node.js 24, then `npm install` (README.md, "Run"). Every command runs fr
 | `npm run format:check` | `prettier --check .`                                                                                                                 | exit 0, all matched files use Prettier code style |
 | `npm run build:oculus` | `vite build` of the oculus app into `.oculus/apps/officium/`                                                                         | exit 0                                            |
 
-`tests/privacy.test.ts` requires `/rituals/`, `/docs/`, `/AGENTS.md` and `/CLAUDE.md` to stay in `.gitignore`, and no path below `rituals/` to be tracked.
+`tests/privacy.test.ts` requires `/rituals/`, `/AGENTS.md` and `/CLAUDE.md` to stay in `.gitignore`, and no path below `rituals/` to be tracked.

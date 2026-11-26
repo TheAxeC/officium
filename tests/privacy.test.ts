@@ -5,9 +5,7 @@ import { describe, expect, it } from 'vitest';
 describe('private content', () => {
     it('ignores private content and local working files', () => {
         const ignore = readFileSync('.gitignore', 'utf8').split('\n');
-        expect(ignore).toEqual(
-            expect.arrayContaining(['/rituals/', '/docs/', '/AGENTS.md', '/CLAUDE.md'])
-        );
+        expect(ignore).toEqual(expect.arrayContaining(['/rituals/', '/AGENTS.md', '/CLAUDE.md']));
     });
 
     it('does not track a path below rituals when the project is in Git', () => {

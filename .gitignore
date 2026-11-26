@@ -23,7 +23,6 @@ playwright-report/
 /.idea/
 /.vscode/
 /certificate/
-/docs/
 /AGENTS.md
 /CLAUDE.md
 .DS_Store
