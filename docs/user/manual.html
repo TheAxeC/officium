@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>officium manual</title>
+<style>
+:root { --bg: #ffffff; --fg: #0f172a; --muted: #475569; --line: #cbd5e1;
+  --code: #f1f5f9; --tab: #e2e8f0; --accent: #4f46e5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --line: #334155;
+    --code: #1e293b; --tab: #1e293b; --accent: #a5b4fc; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 16px;
+  border-bottom: 1px solid var(--line); }
+nav a { padding: 6px 10px; border-radius: 6px; background: var(--tab); color: var(--fg);
+  text-decoration: none; font-size: 14px; }
+main { max-width: 860px; margin: 0 auto; padding: 8px 16px 48px; }
+.doc { display: none; }
+.doc:first-child, .doc:target { display: block; }
+main:has(.doc:target) .doc:first-child:not(:target) { display: none; }
+body:not(:has(.doc:target)) nav a:first-child { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); }
+img { max-width: 100%; }
+pre, code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code); padding: 12px; border-radius: 6px; overflow-x: auto; }
+pre code { padding: 0; }
+table { border-collapse: collapse; margin: 12px 0; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left;
+  vertical-align: top; }
+th { background: var(--code); }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; }
+body:has([id="readme-md"]:target) nav a[href="#readme-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-readme-md"]:target) nav a[href="#docs-readme-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-manual-reader-md"]:target) nav a[href="#docs-user-manual-reader-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-manual-library-md"]:target) nav a[href="#docs-user-manual-library-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-manual-browser-md"]:target) nav a[href="#docs-user-manual-browser-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-manual-desktop-md"]:target) nav a[href="#docs-user-manual-desktop-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-manual-oculus-md"]:target) nav a[href="#docs-user-manual-oculus-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-reference-document-format-md"]:target) nav a[href="#docs-user-reference-document-format-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-reference-endpoints-md"]:target) nav a[href="#docs-user-reference-endpoints-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-reference-npm-scripts-md"]:target) nav a[href="#docs-user-reference-npm-scripts-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-reference-text-catalogue-md"]:target) nav a[href="#docs-user-reference-text-catalogue-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-reference-environment-md"]:target) nav a[href="#docs-user-reference-environment-md"] { background: var(--accent); color: var(--bg); }
+body:has([id="docs-user-feature-map-readme-md"]:target) nav a[href="#docs-user-feature-map-readme-md"] { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+<nav>
+<a href="#readme-md">README.md</a>
+<a href="#docs-readme-md">docs/README.md</a>
+<a href="#docs-user-manual-reader-md">docs/user/manual/reader.md</a>
+<a href="#docs-user-manual-library-md">docs/user/manual/library.md</a>
+<a href="#docs-user-manual-browser-md">docs/user/manual/browser.md</a>
+<a href="#docs-user-manual-desktop-md">docs/user/manual/desktop.md</a>
+<a href="#docs-user-manual-oculus-md">docs/user/manual/oculus.md</a>
+<a href="#docs-user-reference-document-format-md">docs/user/reference/document-format.md</a>
+<a href="#docs-user-reference-endpoints-md">docs/user/reference/endpoints.md</a>
+<a href="#docs-user-reference-npm-scripts-md">docs/user/reference/npm-scripts.md</a>
+<a href="#docs-user-reference-text-catalogue-md">docs/user/reference/text-catalogue.md</a>
+<a href="#docs-user-reference-environment-md">docs/user/reference/environment.md</a>
+<a href="#docs-user-feature-map-readme-md">docs/user/feature-map/README.md</a>
+</nav>
+<main>
+<section class="doc" id="readme-md">
+<h1>Officium</h1>
+<p>Officium is a local reader for studying structured documents. It keeps the complete document visible while indexing and highlighting the spoken passages and assigned actions of a selected role. It also supports ordered study material made from explanatory text, prompts, and question-and-answer pairs. It runs in a browser, as a desktop application for macOS, Windows, and Linux, and as an app in the oculus workbench.</p>
+<p>The public repository contains the application, schema validator, tests, and fictional examples. Personal documents remain in an ignored local library and are never required to build the public application.</p>
+<h2>What it looks like</h2>
+<p><img src="../../assets/officium-reader.png" alt="Officium showing a fictional training script with role-based navigation"></p>
+<p>The three builds share the views, the reader and the data code under <code>src/lib/</code>; each build only finds the library and opens the source PDF in its own way:</p>
+<p><img src="diagrams/architecture.svg" alt="The three builds of Officium over the shared view, reader and data code"></p>
+<h2>Run</h2>
+<p>Install Node.js 24, then run:</p>
+<pre><code>npm install
+npm run dev</code></pre>
+<p>Open the address printed by Vite. The browser version loads personal documents from <code>rituals/</code> when they exist and otherwise loads the fictional documents from <code>examples/rituals/</code>.</p>
+<p>To run the built browser server instead of the development server:</p>
+<pre><code>npm run build
+node build</code></pre>
+<p><code>npm run build</code> writes the server to <code>build/</code> with the Node adapter, and <code>node build</code> runs <code>build/index.js</code>. <a href="#docs-user-manual-browser-md">The browser manual</a> gives the address, the endpoints and where a refused document is reported.</p>
+<h2>Desktop application</h2>
+<p>Officium uses Tauri to build native applications for macOS, Windows, and Linux while retaining the Svelte interface. Install the current stable Rust toolchain (1.77.2 or later) and the platform prerequisites listed by Tauri, then run:</p>
+<pre><code>npm run tauri:dev</code></pre>
+<p>The first desktop launch opens a native directory picker. Select the local document-library directory. Officium remembers that directory for later launches. The <code>Bibliotheek</code> button selects a different directory, and source links open the corresponding PDF in the operating system&#x27;s default application.</p>
+<p>Build the public application without personal documents:</p>
+<pre><code>npm run tauri:build</code></pre>
+<p>Build a personal application containing the ignored local library:</p>
+<pre><code>npm run tauri:build:private</code></pre>
+<p>Bundled personal files are ordinary application resources and are not encrypted. Do not distribute a personal build. The public build never includes the local library.</p>
+<p>Platform-specific configuration produces <code>.app</code> and <code>.dmg</code> bundles on macOS, NSIS and MSI installers on Windows, and AppImage, DEB, and RPM packages on Linux. <code>.github/workflows/desktop-build.yml</code> builds all three operating systems, including Apple Silicon and Intel macOS targets.</p>
+<p>The workflow signs packages when the corresponding repository secrets exist and otherwise produces unsigned artifacts. Apple signing and notarization use <code>APPLE_CERTIFICATE</code>, <code>APPLE_CERTIFICATE_PASSWORD</code>, <code>APPLE_SIGNING_IDENTITY</code>, <code>APPLE_ID</code>, <code>APPLE_PASSWORD</code>, and <code>APPLE_TEAM_ID</code>. Windows Authenticode signing uses <code>WINDOWS_CERTIFICATE</code>, <code>WINDOWS_CERTIFICATE_PASSWORD</code>, and <code>WINDOWS_TIMESTAMP_URL</code>. Linux AppImage and RPM signing use <code>LINUX_GPG_PRIVATE_KEY</code>, <code>LINUX_GPG_KEY_ID</code>, and <code>LINUX_GPG_PASSPHRASE</code>. Signing credentials never belong in the repository.</p>
+<h2>Run in oculus</h2>
+<p>Officium runs as an app in the oculus workbench when this folder is a folder of the oculus workspace. Run <code>npm run build:oculus</code>, which writes the app to <code>.oculus/apps/officium/</code>; Git, Prettier and ESLint ignore that folder. Oculus finds the app while it runs and lists it in its view catalogue, and the first open asks for your approval.</p>
+<p>The app reads the library through oculus&#x27;s file bridge, from <code>rituals/</code> and, without personal documents, from <code>examples/rituals/</code>, so the library is the one in this folder and there is no library picker. A source button opens the PDF in oculus&#x27;s file viewer at the PDF page of its entry. The reading position is kept per oculus tab, and the colours follow the oculus theme.</p>
+<p>A changed app asks for approval again, unless it was approved with &quot;Keep approved while I edit&quot;. Run <code>npm run build:oculus</code> again after changing the interface.</p>
+<p><a href="#docs-user-manual-desktop-md">The desktop manual</a> and <a href="#docs-user-manual-oculus-md">the oculus manual</a> give each build in full.</p>
+<h2>Add personal documents</h2>
+<p>Create <code>rituals/</code> at the repository root and put source PDFs in <code>rituals/sources/</code>. The whole <code>rituals/</code> directory is ignored by Git. The <code>source.file</code> and <code>answer_image</code> paths are relative to this directory and must remain inside it.</p>
+<p>Use the fictional files under <code>examples/rituals/</code> as format references. Do not place personal content under <code>examples/</code> or another tracked directory.</p>
+<p>When <code>rituals/</code> holds at least one document, the browser build and the oculus app show only the personal documents, and a document the validator refuses stops the library from loading until it is corrected. Without personal documents, they show the fictional examples.</p>
+<h2>YAML structure</h2>
+<p>Every selectable document is either one standalone YAML file or a directory containing a <code>document.yaml</code> manifest. A standalone file contains the complete document, including its sections. The directory format keeps document metadata in <code>document.yaml</code> and stores each section in a separate, semantically named file under <code>sections/</code>.</p>
+<h3>Common document keys</h3>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>schema_version</code></td><td>Yes</td><td>The integer <code>1</code></td></tr>
+<tr><td><code>id</code></td><td>Yes</td><td>A unique lowercase ASCII identifier containing letters, numbers, and single hyphens</td></tr>
+<tr><td><code>order</code></td><td>Yes</td><td>A positive integer that determines library position and is unique within the library</td></tr>
+<tr><td><code>document_type</code></td><td>Yes</td><td><code>ritual</code> for a role-based script or <code>catechism</code> for question-and-answer study material</td></tr>
+<tr><td><code>title</code></td><td>Yes</td><td>The displayed document title</td></tr>
+<tr><td><code>language</code></td><td>Yes</td><td>A nonempty language identifier such as <code>en</code> or <code>nl</code></td></tr>
+<tr><td><code>source.file</code></td><td>Yes</td><td>A relative <code>.pdf</code> path without <code>.</code> or <code>..</code> path segments</td></tr>
+<tr><td><code>sections</code></td><td>Yes</td><td>Inline section objects in a standalone file, or ordered section-file paths in a directory manifest</td></tr>
+</tbody></table>
+<p>The order of the <code>sections</code> list is the order shown by Officium. File names do not determine section order. A section-file path must have the form <code>sections/opening.yaml</code>, using a lowercase ASCII name made from letters, numbers, and hyphens.</p>
+<h3>Role-based document directory</h3>
+<pre><code>rituals/
+    sources/
+        training-session.pdf
+    training-session/
+        document.yaml
+        sections/
+            preparation.yaml
+            opening.yaml
+            exercise.yaml
+            closing.yaml</code></pre>
+<p><code>rituals/training-session/document.yaml</code> contains the document metadata, roles, and ordered section paths:</p>
+<pre><code>schema_version: 1
+id: training-session
+order: 10
+document_type: ritual
+title: Training Session
+language: en
+source:
+    file: sources/training-session.pdf
+sections:
+    - sections/preparation.yaml
+    - sections/opening.yaml
+    - sections/exercise.yaml
+    - sections/closing.yaml
+roles:
+    - id: chair
+      label: Chair
+    - id: coordinator
+      label: Coordinator</code></pre>
+<p>Each role has these keys:</p>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>A unique lowercase ASCII identifier containing letters, numbers, and single hyphens</td></tr>
+<tr><td><code>label</code></td><td>Yes</td><td>The role name shown in the function selector</td></tr>
+</tbody></table>
+<p>Every <code>speaker</code> and every item in <code>roles</code> on an action must refer to a role declared in the document manifest.</p>
+<h3>Sections and entries</h3>
+<p>A role-based section file contains one section object:</p>
+<pre><code>id: opening
+title: Opening
+entries:
+    - id: opening-heading
+      kind: text
+      text: TRAINING SESSION
+      source:
+          pdf_page: 1
+          printed_page: &#x27;1&#x27;
+    - id: opening-direction
+      kind: direction
+      text: The room becomes quiet.
+      source:
+          pdf_page: 1
+          printed_page: &#x27;1&#x27;
+    - id: opening-action
+      kind: action
+      roles:
+          - coordinator
+      text: The coordinator places the training cards on the table.
+      source:
+          pdf_page: 1
+          printed_page: &#x27;1&#x27;
+    - id: opening-speech
+      kind: speech
+      speaker: chair
+      text: The exercise begins.
+      source:
+          pdf_page: 1
+          printed_page: &#x27;1&#x27;</code></pre>
+<p>Each section requires a unique <code>id</code>, a displayed <code>title</code>, and a nonempty ordered <code>entries</code> list.</p>
+<table>
+<thead><tr>
+<th><code>kind</code></th>
+<th>Purpose</th>
+<th>Additional required keys</th>
+<th>Appears in the selected-role index</th>
+</tr></thead>
+<tbody>
+<tr><td><code>speech</code></td><td>Words spoken by one role</td><td><code>speaker</code></td><td>Yes, for that speaker</td></tr>
+<tr><td><code>action</code></td><td>An action assigned to one or more roles</td><td><code>roles</code>, a nonempty list of unique role IDs</td><td>Yes, for every assigned role</td></tr>
+<tr><td><code>direction</code></td><td>A stage direction, atmosphere, music, lighting, or another instruction</td><td>None</td><td>No</td></tr>
+<tr><td><code>text</code></td><td>A source heading or explanatory passage</td><td>None</td><td>No</td></tr>
+</tbody></table>
+<p>Every entry also requires:</p>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Yes</td><td>A document-wide unique lowercase ASCII identifier</td></tr>
+<tr><td><code>text</code></td><td>One of</td><td>Nonempty source text</td></tr>
+<tr><td><code>content</code></td><td>One of</td><td>A nonempty ordered list of text and image parts</td></tr>
+<tr><td><code>source.pdf_page</code></td><td>Yes</td><td>A positive integer containing the physical PDF page index</td></tr>
+<tr><td><code>source.printed_page</code></td><td>No</td><td>A nonempty string containing the page label printed in the document</td></tr>
+</tbody></table>
+<p>Use exactly one of <code>text</code> or <code>content</code>. Use <code>text</code> for an entry containing only text. Use <code>content</code> when an illustration occurs before, between, or after pieces of text:</p>
+<pre><code>content:
+    - type: text
+      text: First part of the instruction.
+    - type: image
+      file: assets/demonstration-symbol.png
+      alt: Demonstration symbol
+      display: inline
+    - type: text
+      text: Second part of the instruction.</code></pre>
+<p>Every content part has one of these forms:</p>
+<table>
+<thead><tr>
+<th><code>type</code></th>
+<th>Required keys</th>
+<th>Allowed values</th>
+</tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td><code>text</code></td><td>Nonempty source text</td></tr>
+<tr><td><code>image</code></td><td><code>file</code>, <code>alt</code>, and <code>display</code></td><td>A relative PNG, JPEG, or WebP path, a nonempty description, and <code>inline</code> or <code>block</code></td></tr>
+</tbody></table>
+<p>An entry using <code>content</code> must contain at least one text part. <code>inline</code> places the image in the text flow. <code>block</code> centers it on its own line. Image paths are relative to the selected library for personal documents and <code>examples/</code> for fictional documents.</p>
+<p>A standalone role-based document uses the same section and entry objects inline.</p>
+<h3>Question-and-answer blocks</h3>
+<p>A question-and-answer document normally fits in one standalone YAML file:</p>
+<pre><code>schema_version: 1
+id: review-questions
+order: 20
+document_type: catechism
+title: Review Questions
+language: en
+source:
+    file: sources/review-questions.pdf
+sections:
+    - id: review
+      title: Review
+      blocks:
+          - id: introduction
+            type: text
+            text: Read the source before answering the questions.
+            source:
+                pdf_page: 1
+                printed_page: &#x27;1&#x27;
+          - id: preparation
+            type: prompt
+            text: Summarize the preceding section.
+            source:
+                pdf_page: 1
+                printed_page: &#x27;1&#x27;
+          - id: first-question
+            type: pair
+            question: Why is the complete document kept visible?
+            answer: Because each contribution depends on its surrounding context.
+            source:
+                pdf_page: 1
+                printed_page: &#x27;1&#x27;
+          - id: illustrated-answer
+            type: pair
+            question: Identify the illustrated arrangement.
+            answer_image: assets/arrangement.png
+            source:
+                pdf_page: 2
+                printed_page: &#x27;2&#x27;</code></pre>
+<p>Each question-and-answer section requires a unique <code>id</code>, a displayed <code>title</code>, and a nonempty ordered <code>blocks</code> list.</p>
+<table>
+<thead><tr>
+<th><code>type</code></th>
+<th>Purpose</th>
+<th>Additional required keys</th>
+<th>Appears in the question index</th>
+</tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>Introduction or explanation</td><td><code>text</code></td><td>No</td></tr>
+<tr><td><code>prompt</code></td><td>A command or question without a stored answer</td><td><code>text</code></td><td>Yes</td></tr>
+<tr><td><code>pair</code></td><td>A question with one answer</td><td><code>question</code> and exactly one of <code>answer</code> or <code>answer_image</code></td><td>Yes</td></tr>
+</tbody></table>
+<p>Every block also requires a document-wide unique <code>id</code> and <code>source.pdf_page</code>. <code>source.printed_page</code> is optional. An <code>answer_image</code> must be a relative <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, or <code>.webp</code> path without <code>.</code> or <code>..</code> path segments.</p>
+<p>Use YAML block scalars when source text contains line breaks. Officium preserves the stored spelling, punctuation, and line breaks:</p>
+<pre><code>text: |
+    First line.
+    Second line.</code></pre>
+<p><a href="#docs-user-reference-document-format-md">The document format reference</a> lists every key with its type and whether it is required, and <a href="#docs-user-manual-library-md">the library manual</a> gives each error the validator reports.</p>
+<h2>Where to look</h2>
+<ul><li><a href="#docs-readme-md">docs/README.md</a>: the documentation index, with the manual pages, the reference pages, the feature map and the commands that rebuild the generated files. <code>docs/user/manual.html</code> holds the same pages in one file for reading offline.</li><li><code>src/lib/data/</code>: the document model and the validator every build uses.</li><li><code>src/lib/reader/</code> and <code>src/lib/views/</code>: the contribution and question index, the reading position and the Svelte views.</li><li><code>src/routes/</code>: the browser build&#x27;s page and its endpoints. <code>src-tauri/</code> and <code>src/lib/desktop/</code>: the desktop application. <code>src/oculus/</code> and <code>src/lib/oculus/</code>: the oculus app.</li><li><code>config/text.yml</code>: every string the interface shows.</li><li><code>examples/rituals/</code>: the fictional documents, the format reference for your own.</li><li><code>tests/</code>: the vitest suites by layer (<code>data/</code>, <code>reader/</code>, <code>server/</code>, <code>oculus/</code>, with <code>architecture.test.ts</code> and <code>privacy.test.ts</code>), and the Playwright suites under <code>tests/browser/</code>.</li></ul>
+<h2>Verify</h2>
+<pre><code>npm test
+npm run test:browser
+npm run check
+npm run lint
+npm run build
+npm run format:check
+npm run build:oculus</code></pre>
+<table>
+<thead><tr>
+<th>Command</th>
+<th>What it checks</th>
+</tr></thead>
+<tbody>
+<tr><td><code>npm test</code></td><td>vitest over <code>tests/</code>: data, reader, server, oculus, architecture, and privacy</td></tr>
+<tr><td><code>npm run test:browser</code></td><td>Playwright in Chrome: the app on <code>npm run dev</code> at 127.0.0.1:8793, and the oculus build served under the oculus policy</td></tr>
+<tr><td><code>npm run check</code></td><td><code>svelte-kit sync</code> and <code>svelte-check</code></td></tr>
+<tr><td><code>npm run lint</code></td><td><code>eslint .</code></td></tr>
+<tr><td><code>npm run build</code></td><td><code>vite build</code> with the Node adapter</td></tr>
+<tr><td><code>npm run format:check</code></td><td><code>prettier --check .</code></td></tr>
+<tr><td><code>npm run build:oculus</code></td><td><code>vite build</code> of the oculus app into <code>.oculus/apps/officium/</code></td></tr>
+</tbody></table>
+<p>The desktop application&#x27;s Rust code is checked with:</p>
+<pre><code>cargo test --manifest-path src-tauri/Cargo.toml</code></pre>
+<p>No npm script and no job of the workflow runs it.</p>
+<p>The privacy test checks the ignore rule and fails when Git reports a tracked path below <code>rituals/</code>. The architecture test fails when a file of the data layer imports reader, view or server code, when a file of the reader imports view or server code, or when a TypeScript, JavaScript, Svelte, CSS, YAML or Markdown file outside the generated folders reaches 1,000 lines.</p>
+<h2>Publishing to a WordPress membership site (planned)</h2>
+<p>This section describes a planned feature that is not built yet. Officium would be shown on a WordPress site that uses the Simple Membership plugin, for logged-in members only. The login cookie of the site is sent only to the site&#x27;s own host, so the library is served from the site itself and not from a subdomain or a separate Node server.</p>
+<ol><li>An export step on the author&#x27;s machine loads the library with the existing validator and writes a catalogue file, the source PDFs, and the images to an output directory that Git ignores.</li><li>The author uploads that directory by SFTP to a directory that the web server does not serve to the public.</li><li>A WordPress plugin kept in this repository, without any library content, provides the catalogue, source PDF, answer image, and entry image endpoints. Each endpoint serves a file only to a logged-in Simple Membership member or to a WordPress administrator. The plugin can limit each document to specific membership levels.</li><li>A static build of the application, made with its own build mode, fetches the library from those endpoints. A shortcode shows the application in an iframe on a page of the member portal.</li></ol>
+<p>The exported library is private content and never belongs in Git. Members with a permitted level, WordPress administrators, and anyone with file access to the web host can read it.</p>
+<h2>License</h2>
+<p>Officium is available under the <a href="../../LICENSE">MIT License</a>.</p>
+</section>
+<section class="doc" id="docs-readme-md">
+<h1>The documentation of Officium</h1>
+<p>Each page of the documentation, by kind. <a href="#readme-md">The README</a> is the place to start.</p>
+<h2>The manual</h2>
+<ul><li><a href="#docs-user-manual-reader-md">user/manual/reader.md</a>: the reader all builds share, its index, its controls and the reading position.</li><li><a href="#docs-user-manual-library-md">user/manual/library.md</a>: the library, which folder each build reads, how documents are found and checked, and every error.</li><li><a href="#docs-user-manual-browser-md">user/manual/browser.md</a>: the browser build, its development server, the built server and its endpoints.</li><li><a href="#docs-user-manual-desktop-md">user/manual/desktop.md</a>: the desktop application, its packages, its library folder and its CI build.</li><li><a href="#docs-user-manual-oculus-md">user/manual/oculus.md</a>: the oculus app, its build, what it reads and keeps through the bridge.</li></ul>
+<h2>The reference</h2>
+<ul><li><a href="#docs-user-reference-document-format-md">user/reference/document-format.md</a>: every key of a library document, with its type and its allowed values.</li><li><a href="#docs-user-reference-endpoints-md">user/reference/endpoints.md</a>: the four endpoints of the browser build&#x27;s server.</li><li><a href="#docs-user-reference-npm-scripts-md">user/reference/npm-scripts.md</a>: every npm script of <code>package.json</code>.</li><li><a href="#docs-user-reference-text-catalogue-md">user/reference/text-catalogue.md</a>: every key of <code>config/text.yml</code>.</li><li><a href="#docs-user-reference-environment-md">user/reference/environment.md</a>: the environment variables and the secrets of the desktop workflow.</li></ul>
+<h2>The feature map</h2>
+<ul><li><a href="#docs-user-feature-map-readme-md">user/feature-map/README.md</a>: each capability, grouped by part, with its status and its test.</li></ul>
+<h2>The diagrams</h2>
+<ul><li><a href="diagrams/architecture.svg">user/diagrams/architecture.svg</a>: the three builds over the shared view, reader and data code.</li><li><a href="diagrams/document-loading.svg">user/diagrams/document-loading.svg</a>: the path of a library document to the reader.</li><li><a href="diagrams/desktop-library-choice.svg">user/diagrams/desktop-library-choice.svg</a>: the order in which the desktop application picks its library.</li></ul>
+<h2>The pages in one file</h2>
+<p><a href="manual.html">user/manual.html</a> holds the README and every Markdown page above in one HTML file, a tab per page, for reading offline.</p>
+<h2>Rebuilding the generated files</h2>
+<p>Run each from the repository root, with Python 3.10 or later:</p>
+<pre><code>python3 utils/diagrams.py
+python3 utils/manual.py . README.md docs/README.md docs/user/manual/reader.md docs/user/manual/library.md docs/user/manual/browser.md docs/user/manual/desktop.md docs/user/manual/oculus.md docs/user/reference/document-format.md docs/user/reference/endpoints.md docs/user/reference/npm-scripts.md docs/user/reference/text-catalogue.md docs/user/reference/environment.md docs/user/feature-map/README.md</code></pre>
+<p><code>utils/diagrams.py</code> draws the diagrams with <code>utils/figures.py</code> into <code>docs/user/diagrams/</code>. <code>utils/manual.py</code> writes <code>docs/user/manual.html</code>; run it again after a change to any page.</p>
+</section>
+<section class="doc" id="docs-user-manual-reader-md">
+<h1>The reader</h1>
+<p>The reader is the interface the browser build, the desktop application and the oculus app share. It shows one document of the library at a time, whole, and an index beside it: the contributions of the selected role in a role-based document, or the questions of a question-and-answer document. Every string it shows comes from <code>config/text.yml</code>, so the labels below are the Dutch ones that file holds.</p>
+<h2>The header</h2>
+<ul><li><strong>Document</strong>: the selector of the library&#x27;s documents, in library order (their <code>order</code>, then their title). Choosing a document selects its first role, clears the current item and sets the section selector to its first section.</li><li><strong>Rol</strong>: the role selector, shown for a role-based document (<code>document_type: ritual</code>) only. Choosing a role clears the current item.</li><li><strong>Bibliotheek</strong>: in the desktop application only, the button that chooses another library folder. See <a href="#docs-user-manual-desktop-md">the desktop manual</a>.</li><li>The progress, such as <code>3 van 12 bijdragen</code>: the position of the current item in the index.</li><li><strong>Bijdragen</strong> or <strong>Vragen</strong>: the button that opens the index on a narrow screen. While the index is open it reads <strong>Sluiten</strong>.</li></ul>
+<h2>The index</h2>
+<p>For a role-based document the index, headed <strong>Bijdragen</strong>, lists each contribution of the selected role in document order:</p>
+<ul><li>a <code>speech</code> entry whose <code>speaker</code> is the role;</li><li>an <code>action</code> entry whose <code>roles</code> list holds the role.</li></ul>
+<p>A <code>direction</code> or <code>text</code> entry is never a contribution, and an entry that only addresses a role in its text is not one either. A role with no contribution shows <code>Voor deze functie zijn geen bijdragen vastgelegd.</code></p>
+<p>For a question-and-answer document (<code>document_type: catechism</code>) the index, headed <strong>Vragen</strong>, lists each <code>pair</code> and each <code>prompt</code> block. A <code>text</code> block stays in the document and is not indexed.</p>
+<p>Each item shows its section&#x27;s title, its text and its page: <code>p. &lt;printed page&gt;</code> when the entry has a <code>printed_page</code>, and <code>PDF &lt;pdf page&gt;</code> otherwise. Choosing an item makes it the current item and scrolls the document to it.</p>
+<h2>Moving through the document</h2>
+<ul><li>The arrows above the document, <strong>Vorige</strong> and <strong>Volgende</strong>, move to the previous and the next item of the index, with the position shown between them as <code>3 / 12</code>. With no current item, <strong>Volgende</strong> goes to the first item and <strong>Vorige</strong> to the last.</li><li><strong>Sectie</strong>: the section selector, shown when the document has more than one section. Choosing a section scrolls the document to it.</li><li>The document scrolls in its own pane; the header and the arrows stay in place.</li></ul>
+<h2>The document</h2>
+<p>A role-based document shows each entry with its kind: <strong>Gesproken tekst</strong> for a speech, with the speaker&#x27;s role above the text; <strong>Handeling</strong> for an action, with the roles it is assigned to; <strong>Regie</strong> for a direction; <strong>Toelichting</strong> for a text entry. Each contribution of the selected role is highlighted and carries the badge <strong>Bijdrage</strong>, and the current item is marked. An image part of an entry is drawn in the text flow (<code>display: inline</code>) or centred on its own line (<code>display: block</code>).</p>
+<p>A question-and-answer document shows a <code>text</code> block as <strong>Toelichting</strong>, and a <code>prompt</code> or a <code>pair</code> as <strong>Vraag</strong>, with a pair&#x27;s answer under <strong>Antwoord</strong>: its text, or its <code>answer_image</code>.</p>
+<h2>The source link</h2>
+<p>Each entry and block carries its page as a link to the source PDF. What the link does depends on the build:</p>
+<ul><li>in the browser build it opens <code>/api/source/&lt;document id&gt;#page=&lt;pdf page&gt;</code> in a new tab;</li><li>in the desktop application it opens the PDF in the operating system&#x27;s default application;</li><li>in the oculus app it opens the PDF in the oculus file viewer at the PDF page.</li></ul>
+<h2>The reading position</h2>
+<p>The reader keeps the document, the role and the current item, and restores them on the next start when the document is still in the library. A stored role that the document no longer has falls back to its first role, and a stored item that is no longer in the index is dropped.</p>
+<ul><li>The browser build and the desktop application store the position in the browser storage of the page, under the key <code>officium.reader.v1</code>, as <code>{&quot;version&quot;: 1, &quot;documentId&quot;: ..., &quot;roleId&quot;: ..., &quot;itemId&quot;: ...}</code>.</li><li>The oculus app stores the same value through the oculus bridge, per oculus tab. See <a href="#docs-user-manual-oculus-md">the oculus manual</a>.</li></ul>
+<h2>Example</h2>
+<p>With the fictional library of <code>examples/rituals/</code>, choose <code>Demonstratiescript</code> under <strong>Document</strong> and <code>Voorzitter</code> under <strong>Rol</strong>: the index lists the chair&#x27;s speeches, and <strong>Volgende</strong> marks the first of them in the document. Choose <code>Demonstratiecatechismus</code>: the role selector goes away and the index lists the questions.</p>
+</section>
+<section class="doc" id="docs-user-manual-library-md">
+<h1>The library</h1>
+<p>The library is the set of YAML documents Officium reads, with their source PDFs and their images. Each build reads it, validates every document with the same validator in <code>src/lib/data/</code>, and shows the documents in the reader. A document is written in the format of <a href="#docs-user-reference-document-format-md">the document format reference</a>.</p>
+<p><img src="diagrams/document-loading.svg" alt="How a library document reaches the reader"></p>
+<h2>Which library a build reads</h2>
+<ul><li><strong>The browser build and the oculus app</strong> read the personal library <code>rituals/</code> at the repository root, and the fictional library <code>examples/rituals/</code> when <code>rituals/</code> holds no document. The paths in <code>source.file</code>, <code>file</code> and <code>answer_image</code> are relative to <code>rituals/</code> for a personal document and to <code>examples/</code> for a fictional one, so <code>sources/demonstration-ritual.pdf</code> in an example is <code>examples/sources/demonstration-ritual.pdf</code>.</li><li><strong>The desktop application</strong> reads the folder it remembers, the <code>rituals/</code> folder a private build bundles, or the folder chosen in its picker, in that order. The paths are relative to that folder. See <a href="#docs-user-manual-desktop-md">the desktop manual</a>.</li></ul>
+<p><code>rituals/</code> is ignored by Git, and the privacy test fails when Git tracks a path below it. Put personal documents there only; the examples under <code>examples/</code> are fictional.</p>
+<h2>How a build finds the documents</h2>
+<p>A build searches the library folder and each folder below it:</p>
+<ul><li>a folder that holds <code>document.yaml</code> is one directory document: <code>document.yaml</code> is its manifest, its <code>sections</code> list names its section files, and nothing else in that folder is read as a document;</li><li>in any other folder, each <code>.yaml</code> or <code>.yml</code> file is one standalone document.</li></ul>
+<p>The browser build and the oculus app skip a symbolic link among these files. The desktop application does not search folders named <code>sources</code> or <code>assets</code>.</p>
+<p>The documents are then ordered by their <code>order</code>, and by their title where two orders are equal; two documents with the same <code>order</code> are refused, as below.</p>
+<h2>How a document is checked</h2>
+<ol><li>The YAML is parsed. A file that does not parse is refused with <code>invalid YAML: &lt;the parser&#x27;s message&gt;</code>.</li><li>The document is validated against the format: every required key, every allowed value, every identifier unique where the format says so, and every <code>speaker</code> and action role declared in <code>roles</code>.</li><li>Each section path of a directory document exists. In the browser build and the oculus app it has the form <code>sections/&lt;name&gt;.yaml</code> and stays inside the folder&#x27;s <code>sections/</code> folder; the desktop application refuses a path that is absolute, has <code>.</code> or <code>..</code> segments or leaves the library folder.</li><li>Each image exists inside the library folder. The browser build and the oculus app also require the source PDF to exist, and the browser build requires both to lie inside the library folder once symbolic links are followed. The desktop application looks for the source PDF only when its source link is used.</li><li>The documents of the library have unique <code>id</code> values and unique <code>order</code> values.</li></ol>
+<h2>Errors</h2>
+<p>The validator&#x27;s message names the document&#x27;s path, the field and what was expected:</p>
+<pre><code>rituals/training-session/document.yaml: sections[1].entries[3].speaker: unknown role &#x27;guide&#x27;</code></pre>
+<p>The field is written as a path into the document, such as <code>source.file</code>, <code>roles[0].id</code> or <code>sections[0].blocks[2].answer_image</code>, and <code>$</code> for the document as a whole. The messages are:</p>
+<table>
+<thead><tr>
+<th>Message</th>
+<th>When</th>
+</tr></thead>
+<tbody>
+<tr><td><code>expected an object</code>, <code>expected an array</code></td><td>a value of the wrong shape</td></tr>
+<tr><td><code>expected a nonempty string</code></td><td>a missing or empty text</td></tr>
+<tr><td><code>expected 1</code></td><td>a <code>schema_version</code> other than <code>1</code></td></tr>
+<tr><td><code>expected a positive integer</code></td><td>an <code>order</code> or a <code>pdf_page</code> below 1 or not a whole number</td></tr>
+<tr><td><code>expected a lowercase ASCII identifier</code></td><td>an <code>id</code> with capitals, other characters or a double hyphen</td></tr>
+<tr><td><code>expected &#x27;ritual&#x27; or &#x27;catechism&#x27;</code></td><td>another <code>document_type</code></td></tr>
+<tr><td><code>expected speech, action, direction, or text</code></td><td>another entry <code>kind</code></td></tr>
+<tr><td><code>expected text, prompt, or pair</code></td><td>another block <code>type</code></td></tr>
+<tr><td><code>expected exactly one of text or content</code></td><td>an entry with both or neither</td></tr>
+<tr><td><code>expected exactly one of answer or answer_image</code></td><td>a pair with both or neither</td></tr>
+<tr><td><code>expected &#x27;text&#x27; or &#x27;image&#x27;</code>, <code>expected &#x27;inline&#x27; or &#x27;block&#x27;</code></td><td>a content part of another type or display</td></tr>
+<tr><td><code>expected at least one text part</code></td><td>a <code>content</code> list of images only</td></tr>
+<tr><td><code>must not be empty</code></td><td>an empty <code>roles</code>, <code>sections</code>, <code>entries</code>, <code>blocks</code>, <code>content</code> or action roles</td></tr>
+<tr><td><code>duplicate identifier &#x27;&lt;id&gt;&#x27;</code></td><td>an <code>id</code> used twice where it must be unique</td></tr>
+<tr><td><code>unknown role &#x27;&lt;id&gt;&#x27;</code></td><td>a <code>speaker</code> or action role not declared in <code>roles</code></td></tr>
+<tr><td><code>expected a relative PDF path without dot segments</code></td><td>a <code>source.file</code> that is absolute, has <code>.</code> or <code>..</code>, or is not <code>.pdf</code></td></tr>
+<tr><td><code>expected a relative PNG, JPEG, or WebP path without dot segments</code></td><td>such an image path</td></tr>
+<tr><td><code>expected a path shaped like &#x27;sections/opening.yaml&#x27;</code></td><td>a section path of another form</td></tr>
+<tr><td><code>path escapes the sections directory</code>, <code>file does not exist: &lt;path&gt;</code></td><td>a section file outside <code>sections/</code>, or missing</td></tr>
+</tbody></table>
+<p>A missing source PDF or image is reported as <code>&lt;document path&gt;: &lt;field&gt;: file does not exist: &lt;path&gt;</code>, and two documents with one <code>id</code> or one <code>order</code> as <code>duplicate document identifier &#x27;&lt;id&gt;&#x27;</code> or <code>duplicate document order &#x27;&lt;n&gt;&#x27;</code>.</p>
+<p>One refused document stops the whole library from loading; no document is shown until it is corrected. Where the message appears depends on the build:</p>
+<ul><li><strong>The browser build</strong> logs the message in the terminal of the server process, <code>npm run dev</code> or <code>node build</code>, and the page shows <strong>De bibliotheek kon niet worden geladen</strong> with <code>HTTP &lt;status&gt;</code>.</li><li><strong>The desktop application</strong> and <strong>the oculus app</strong> show the message itself under <strong>De bibliotheek kon niet worden geladen</strong>.</li></ul>
+<h2>Example</h2>
+<p>A directory document, as <code>examples/rituals/</code> and the README&#x27;s &quot;YAML structure&quot; show it:</p>
+<pre><code>rituals/
+    sources/
+        training-session.pdf
+    training-session/
+        document.yaml
+        sections/
+            opening.yaml
+            closing.yaml</code></pre>
+<p><code>document.yaml</code> lists <code>sections/opening.yaml</code> and <code>sections/closing.yaml</code> in the order the reader shows them, and <code>source.file: sources/training-session.pdf</code>, which is relative to <code>rituals/</code>.</p>
+</section>
+<section class="doc" id="docs-user-manual-browser-md">
+<h1>The browser build</h1>
+<p>The browser build is a SvelteKit application with a small Node server. The server reads the library from the repository folder and serves it to the page through four endpoints; the page renders the reader in the browser, with no server-side rendering.</p>
+<h2>Run the development server</h2>
+<pre><code>npm install
+npm run dev</code></pre>
+<p><code>npm run dev</code> runs <code>vite dev</code> on <code>127.0.0.1</code>, at the port Vite prints, <code>5173</code> unless that port is taken. Open that address.</p>
+<h2>Run the built server</h2>
+<pre><code>npm run build
+node build</code></pre>
+<p><code>npm run build</code> runs <code>vite build</code> with the Node adapter, <code>@sveltejs/adapter-node</code>, and writes the server to <code>build/</code>. The adapter is used unless <code>OFFICIUM_DESKTOP</code> is set to <code>1</code>, which <a href="#docs-user-manual-desktop-md">the desktop build</a> does. <code>node build</code> runs <code>build/index.js</code>.</p>
+<p>The built server listens on the host and the port its environment gives, <code>HOST</code> and <code>PORT</code>, and on <code>0.0.0.0</code> and port <code>3000</code> when they are unset. <code>0.0.0.0</code> accepts connections from other machines of the network; to keep a personal library on this machine only, run it as:</p>
+<pre><code>HOST=127.0.0.1 node build</code></pre>
+<p>Run <code>node build</code> from the repository root: the server reads <code>rituals/</code> and <code>examples/rituals/</code> from the folder it is started in.</p>
+<h2>What the server serves</h2>
+<table>
+<thead><tr>
+<th>Endpoint</th>
+<th>What it returns</th>
+</tr></thead>
+<tbody>
+<tr><td><code>GET /api/catalogue</code></td><td>the library&#x27;s validated documents, as JSON, in library order</td></tr>
+<tr><td><code>GET /api/source/&lt;document&gt;</code></td><td>the document&#x27;s source PDF</td></tr>
+<tr><td><code>GET /api/answer-image/&lt;document&gt;/&lt;block&gt;</code></td><td>the <code>answer_image</code> of a pair</td></tr>
+<tr><td><code>GET /api/entry-image/&lt;document&gt;/&lt;entry&gt;/&lt;part&gt;</code></td><td>the image of the content part at index <code>&lt;part&gt;</code> of a role-based entry</td></tr>
+</tbody></table>
+<p><a href="#docs-user-reference-endpoints-md">The endpoint reference</a> gives each with its headers and its errors. Each request reads and validates the library again, so a changed document is shown on the next page load without a restart.</p>
+<h2>Errors</h2>
+<ul><li><strong>A refused document.</strong> The validator&#x27;s message, with the document&#x27;s path and the field, is logged in the terminal of the server process, <code>npm run dev</code> or <code>node build</code>. The page shows <strong>De bibliotheek kon niet worden geladen</strong> and <code>HTTP &lt;status&gt;</code>. <a href="#docs-user-manual-library-md">The library manual</a> lists the messages.</li><li><strong>An unknown document, block or entry.</strong> <code>/api/source/...</code> answers <code>404</code> with <code>Bronbestand niet gevonden.</code>, and the image endpoints answer <code>404</code> with <code>Afbeelding niet gevonden.</code></li><li><strong>An empty library.</strong> With no document in <code>rituals/</code> or <code>examples/rituals/</code>, the page shows <strong>Kies uw documentenmap</strong> and <code>Selecteer de map die de documenten, bronnen en afbeeldingen bevat.</code></li></ul>
+<h2>Example</h2>
+<pre><code>npm run build
+HOST=127.0.0.1 PORT=8080 node build</code></pre>
+<p>Open <code>http://127.0.0.1:8080</code>: the reader shows the fictional documents of <code>examples/rituals/</code>, or the personal documents when <code>rituals/</code> holds some.</p>
+</section>
+<section class="doc" id="docs-user-manual-desktop-md">
+<h1>The desktop application</h1>
+<p>The desktop application wraps the reader in a native window with Tauri 2, for macOS, Windows and Linux. It reads the library from a folder on the machine, chosen once in a native folder picker and remembered, and opens a source PDF in the operating system&#x27;s default application.</p>
+<h2>What it needs</h2>
+<ul><li>Node.js 24 and <code>npm install</code>, as for the browser build.</li><li>The current stable Rust toolchain, 1.77.2 or later, and the platform prerequisites listed by Tauri.</li></ul>
+<h2>Run it during development</h2>
+<pre><code>npm run tauri:dev</code></pre>
+<p>Tauri runs <code>npm run dev</code> first and opens a window of 1280 by 800 pixels, at least 900 by 600, on the development server at <code>http://127.0.0.1:5173</code>.</p>
+<h2>Build the packages</h2>
+<pre><code>npm run tauri:build</code></pre>
+<p>Tauri runs <code>npm run build:desktop</code> first, which builds the page as static files into <code>build/</code> (<code>OFFICIUM_DESKTOP=1</code> selects the static adapter), and bundles them. The public build never includes the local library.</p>
+<table>
+<thead><tr>
+<th>Platform</th>
+<th>Packages</th>
+<th>Configuration</th>
+</tr></thead>
+<tbody>
+<tr><td>macOS</td><td><code>.app</code> and <code>.dmg</code>, macOS 10.15 or later</td><td><code>src-tauri/tauri.macos.conf.json</code></td></tr>
+<tr><td>Windows</td><td>NSIS and MSI installers, which install WebView2 through its bootstrapper when it is missing</td><td><code>src-tauri/tauri.windows.conf.json</code></td></tr>
+<tr><td>Linux</td><td>AppImage, DEB and RPM</td><td><code>src-tauri/tauri.linux.conf.json</code></td></tr>
+</tbody></table>
+<h3>A private build</h3>
+<pre><code>npm run tauri:build:private</code></pre>
+<p>This adds <code>src-tauri/tauri.private.conf.json</code>, which bundles the ignored <code>rituals/</code> folder as the application resource <code>rituals/</code>. Bundled personal files are ordinary application resources and are not encrypted. Do not distribute a personal build.</p>
+<h2>How it picks its library</h2>
+<p><img src="diagrams/desktop-library-choice.svg" alt="How the desktop application picks its library"></p>
+<ol><li>The folder it remembers, from the last folder chosen in the picker that loaded.</li><li>Otherwise, the bundled <code>rituals/</code> of a private build.</li><li>Otherwise, the screen <strong>Kies uw documentenmap</strong> with the button <strong>Kies documentenmap</strong>, which opens the folder picker.</li></ol>
+<p>The <strong>Bibliotheek</strong> button in the header opens the picker again to choose another folder. A chosen folder is remembered only when its documents load. The folder is kept in the application&#x27;s store file <code>settings.json</code>, under the key <code>ritual-library</code>.</p>
+<p>The chosen folder is the library root: documents are found in it and in every folder below it except folders named <code>sources</code> and <code>assets</code>, and every <code>source.file</code>, image <code>file</code> and <code>answer_image</code> path is relative to it. <a href="#docs-user-manual-library-md">The library manual</a> gives the documents it finds and the checks they pass.</p>
+<h2>The source link</h2>
+<p>A source link opens the document&#x27;s PDF in the operating system&#x27;s default application for PDF files. The application opens only a file ending in <code>.pdf</code> inside the library folder.</p>
+<h2>Errors</h2>
+<p>The message is shown under <strong>De bibliotheek kon niet worden geladen</strong>, with the <strong>Kies documentenmap</strong> button to choose another folder.</p>
+<table>
+<thead><tr>
+<th>Message</th>
+<th>When</th>
+</tr></thead>
+<tbody>
+<tr><td><code>Geen YAML-documenten gevonden.</code></td><td>the folder holds no document</td></tr>
+<tr><td><code>the selected ritual library is not a directory</code></td><td>the remembered or chosen path is not a folder</td></tr>
+<tr><td><code>library paths must be relative and may not contain dot segments</code></td><td>a section, image or source path that is absolute or has <code>.</code> or <code>..</code></td></tr>
+<tr><td><code>library path leaves the selected directory</code></td><td>a path that leads outside the folder</td></tr>
+<tr><td>the operating system&#x27;s message for a missing file</td><td>a missing section file, image or source PDF</td></tr>
+<tr><td><code>library file not found: &lt;path&gt;</code></td><td>an image or source path that names a folder</td></tr>
+<tr><td><code>only PNG, JPEG, and WebP library assets can be read</code></td><td>an image of another type</td></tr>
+<tr><td><code>source path must refer to a PDF</code></td><td>a source link to a file that is not a PDF</td></tr>
+<tr><td>the validator&#x27;s message</td><td>a refused document, as <a href="#docs-user-manual-library-md">the library manual</a> lists</td></tr>
+</tbody></table>
+<h2>Building in CI</h2>
+<p><code>.github/workflows/desktop-build.yml</code> builds the packages when it is started by hand or when a tag that starts with <code>v</code> is pushed. It builds for Apple Silicon macOS, Intel macOS, Windows x86-64 and Linux x86-64 (on Ubuntu 22.04). Each job runs <code>npm ci</code>, <code>npm test</code>, <code>npm run check</code> and <code>npm run lint</code> before it builds, and uploads the packages as the workflow artifact <code>officium-&lt;target&gt;</code>.</p>
+<p>The workflow signs packages when the corresponding repository secrets exist and otherwise produces unsigned artifacts. <a href="#docs-user-reference-environment-md">The environment reference</a> lists the secrets. Signing credentials never belong in the repository; the Windows job writes its signing configuration to <code>src-tauri/tauri.signing.conf.json</code>, which Git ignores.</p>
+<h2>Example</h2>
+<p>Build the public application and install it:</p>
+<pre><code>npm run tauri:build</code></pre>
+<p>On the first launch, choose the repository&#x27;s <code>examples/</code> folder in the picker: the application finds the two fictional documents under <code>examples/rituals/</code>, their PDFs under <code>examples/sources/</code>, and opens the reader on them. The next launch opens the same folder.</p>
+<h2>Check the Rust code</h2>
+<pre><code>cargo test --manifest-path src-tauri/Cargo.toml</code></pre>
+<p>This runs the Rust tests of <code>src-tauri/src/library.rs</code>, the check of the desktop application&#x27;s Rust code: they load standalone and directory documents in manifest order and refuse a path that leaves the library. No npm script and no job of the workflow runs it.</p>
+</section>
+<section class="doc" id="docs-user-manual-oculus-md">
+<h1>The oculus app</h1>
+<p>Officium runs as an app in the oculus workbench when this folder is a folder of the oculus workspace. The app is the same reader, built as static files that oculus serves; it reads the library through oculus&#x27;s file bridge, so the library is the one in this folder and there is no library picker.</p>
+<h2>Build it</h2>
+<pre><code>npm run build:oculus</code></pre>
+<p>This runs <code>vite build --config vite.oculus.config.ts</code>, which writes the app to <code>.oculus/apps/officium/</code>, with relative asset paths and no inline script. Git, Prettier and ESLint ignore that folder. Run it again after changing the interface.</p>
+<p>The app&#x27;s manifest is <code>src/oculus/public/app.yml</code>, copied into the build:</p>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td><code>officium</code></td></tr>
+<tr><td><code>title</code></td><td><code>Officium</code></td></tr>
+<tr><td><code>description</code></td><td><code>Reads the documents of the officium library from this folder.</code></td></tr>
+<tr><td><code>glyph</code></td><td><code>page</code></td></tr>
+<tr><td><code>bridge</code></td><td><code>1</code></td></tr>
+</tbody></table>
+<h2>Open it</h2>
+<p>Oculus finds the app while it runs and lists it in its view catalogue, and the first open asks for your approval. A changed app asks for approval again, unless it was approved with &quot;Keep approved while I edit&quot;.</p>
+<p>The app reads its folder&#x27;s root key from its address, which has the form <code>/apps/@&lt;root&gt;/&lt;name&gt;/&lt;key&gt;/</code>, and loads the oculus bridge from <code>/apps/-/oculus.js</code>.</p>
+<h2>What it reads and keeps</h2>
+<ul><li><strong>The library</strong>: <code>rituals/</code> of this folder, and <code>examples/rituals/</code> when <code>rituals/</code> holds no document, read through the bridge. Each image is read through the bridge and put into the page. <a href="#docs-user-manual-library-md">The library manual</a> gives the documents it finds and the checks they pass.</li><li><strong>The source link</strong>: opens the document&#x27;s PDF in oculus&#x27;s file viewer, at the PDF page of its entry.</li><li><strong>The reading position</strong>: kept per oculus tab through the bridge&#x27;s state, in the form <a href="#docs-user-manual-reader-md">the reader manual</a> gives. The app writes no file into this folder and uses no browser storage.</li><li><strong>The colours</strong>: follow the oculus theme, light or dark, whatever the system&#x27;s colour scheme. <code>src/oculus/theme.css</code> maps the tokens oculus sets on the page onto the palette of <code>src/app.css</code>.</li></ul>
+<h2>Errors</h2>
+<table>
+<thead><tr>
+<th>Shown</th>
+<th>When</th>
+</tr></thead>
+<tbody>
+<tr><td><code>Er zijn geen documenten gevonden in rituals/ of examples/rituals/ van deze map.</code></td><td>neither folder holds a document</td></tr>
+<tr><td>the validator&#x27;s message, or <code>&lt;path&gt;: &lt;word&gt;</code> for a folder or file the bridge cannot read</td><td>the library cannot be loaded, under <strong>De bibliotheek kon niet worden geladen</strong></td></tr>
+<tr><td><code>&lt;address&gt;: expected an address of the form /apps/@&lt;root&gt;/&lt;name&gt;/&lt;key&gt;/</code></td><td>the app is opened at an address that is not a root app&#x27;s</td></tr>
+<tr><td><code>Het bronbestand kon niet worden geopend: &lt;word&gt;</code></td><td>oculus refuses to open the source PDF, as a notice</td></tr>
+<tr><td><code>De leespositie kon niet worden bewaard: &lt;word&gt;</code></td><td>oculus refuses to keep the reading position, as a notice</td></tr>
+</tbody></table>
+<p>A notice stands above the reader with a <strong>Sluiten</strong> button that closes it.</p>
+<h2>Example</h2>
+<p>With this folder in the oculus workspace and no <code>rituals/</code> folder, run <code>npm run build:oculus</code>, open Officium from the view catalogue and approve it: the tab shows <code>Demonstratiescript</code> with the role selector, and a source link opens <code>examples/sources/demonstration-ritual.pdf</code> in a file tab at the entry&#x27;s page.</p>
+</section>
+<section class="doc" id="docs-user-reference-document-format-md">
+<h1>The document format</h1>
+<p>A document of the library is one standalone YAML file, or a folder holding a <code>document.yaml</code> manifest and its section files under <code>sections/</code>. Every key below is checked by <code>src/lib/data/validate.ts</code>, and the section paths of a manifest by <code>src/lib/data/sections.ts</code>. No key has a default: a key marked optional is left out of the document when it is not given. A key the format does not name is ignored. <a href="#docs-user-manual-library-md">The library manual</a> gives the error each check reports.</p>
+<p>An identifier is a lowercase ASCII word of letters and digits, with single hyphens between them: <code>^[a-z0-9]+(?:-[a-z0-9]+)*$</code>.</p>
+<h2>The document</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>schema_version</code></td><td>integer</td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>id</code></td><td>identifier</td><td>yes</td><td>unique within the library</td></tr>
+<tr><td><code>order</code></td><td>integer</td><td>yes</td><td>1 or more, unique within the library; the library position</td></tr>
+<tr><td><code>document_type</code></td><td>string</td><td>yes</td><td><code>ritual</code> for a role-based script, <code>catechism</code> for question-and-answer material</td></tr>
+<tr><td><code>title</code></td><td>string</td><td>yes</td><td>nonempty</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>yes</td><td>nonempty, such as <code>en</code> or <code>nl</code></td></tr>
+<tr><td><code>source.file</code></td><td>string</td><td>yes</td><td>a relative path ending in <code>.pdf</code>, with no <code>.</code> or <code>..</code> segment</td></tr>
+<tr><td><code>sections</code></td><td>list</td><td>yes</td><td>nonempty: section objects in a standalone file, section-file paths in a manifest</td></tr>
+<tr><td><code>roles</code></td><td>list of roles</td><td><code>ritual</code></td><td>nonempty, each role <code>id</code> unique</td></tr>
+</tbody></table>
+<p>A section-file path has the form <code>sections/&lt;name&gt;.yaml</code>, <code>&lt;name&gt;</code> of lowercase ASCII letters, digits and hyphens. The order of the <code>sections</code> list is the order the reader shows.</p>
+<h2>A role</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>identifier</td><td>yes</td><td>unique within the document&#x27;s roles</td></tr>
+<tr><td><code>label</code></td><td>string</td><td>yes</td><td>nonempty; the name the role selector shows</td></tr>
+</tbody></table>
+<h2>A section</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>identifier</td><td>yes</td><td>unique within the document</td></tr>
+<tr><td><code>title</code></td><td>string</td><td>yes</td><td>nonempty</td></tr>
+<tr><td><code>entries</code></td><td>list of entries</td><td><code>ritual</code></td><td>nonempty, each entry <code>id</code> unique in the document</td></tr>
+<tr><td><code>blocks</code></td><td>list of blocks</td><td><code>catechism</code></td><td>nonempty, each block <code>id</code> unique in the document</td></tr>
+</tbody></table>
+<h2>An entry of a role-based document</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>identifier</td><td>yes</td><td>unique within the document</td></tr>
+<tr><td><code>kind</code></td><td>string</td><td>yes</td><td><code>speech</code>, <code>action</code>, <code>direction</code> or <code>text</code></td></tr>
+<tr><td><code>speaker</code></td><td>identifier</td><td><code>speech</code></td><td>a role declared in <code>roles</code></td></tr>
+<tr><td><code>roles</code></td><td>list of identifiers</td><td><code>action</code></td><td>nonempty, unique, each declared in <code>roles</code></td></tr>
+<tr><td><code>text</code></td><td>string</td><td>one of <code>text</code>, <code>content</code></td><td>nonempty</td></tr>
+<tr><td><code>content</code></td><td>list of content parts</td><td>one of <code>text</code>, <code>content</code></td><td>nonempty, with at least one text part</td></tr>
+<tr><td><code>source</code></td><td>source page</td><td>yes</td><td>as below</td></tr>
+</tbody></table>
+<h2>A content part</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>string</td><td>yes</td><td><code>text</code> or <code>image</code></td></tr>
+<tr><td><code>text</code></td><td>string</td><td><code>text</code></td><td>nonempty</td></tr>
+<tr><td><code>file</code></td><td>string</td><td><code>image</code></td><td>a relative <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> or <code>.webp</code> path, with no <code>.</code> or <code>..</code> segment</td></tr>
+<tr><td><code>alt</code></td><td>string</td><td><code>image</code></td><td>nonempty; the image&#x27;s description</td></tr>
+<tr><td><code>display</code></td><td>string</td><td><code>image</code></td><td><code>inline</code> in the text flow, or <code>block</code> on its own line</td></tr>
+</tbody></table>
+<h2>A block of a question-and-answer document</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>identifier</td><td>yes</td><td>unique within the document</td></tr>
+<tr><td><code>type</code></td><td>string</td><td>yes</td><td><code>text</code>, <code>prompt</code> or <code>pair</code></td></tr>
+<tr><td><code>text</code></td><td>string</td><td><code>text</code>, <code>prompt</code></td><td>nonempty</td></tr>
+<tr><td><code>question</code></td><td>string</td><td><code>pair</code></td><td>nonempty</td></tr>
+<tr><td><code>answer</code></td><td>string</td><td><code>pair</code>: one of <code>answer</code>, <code>answer_image</code></td><td>nonempty</td></tr>
+<tr><td><code>answer_image</code></td><td>string</td><td><code>pair</code>: one of <code>answer</code>, <code>answer_image</code></td><td>a relative <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> or <code>.webp</code> path, with no <code>.</code> or <code>..</code> segment</td></tr>
+<tr><td><code>source</code></td><td>source page</td><td>yes</td><td>as below</td></tr>
+</tbody></table>
+<h2>A source page</h2>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Allowed value</th>
+</tr></thead>
+<tbody>
+<tr><td><code>pdf_page</code></td><td>integer</td><td>yes</td><td>1 or more; the physical page of the PDF</td></tr>
+<tr><td><code>printed_page</code></td><td>string</td><td>no</td><td>nonempty; the page label printed in the document</td></tr>
+</tbody></table>
+<h2>Paths</h2>
+<p><code>source.file</code>, an image <code>file</code> and <code>answer_image</code> are relative to the library folder: <code>rituals/</code> for a personal document, <code>examples/</code> for a fictional one, and the chosen folder in the desktop application. Text keeps its spelling, punctuation and line breaks; a YAML block scalar (<code>text: |</code>) keeps a line break.</p>
+<h2>Example</h2>
+<p>A standalone question-and-answer document with one section:</p>
+<pre><code>schema_version: 1
+id: review-questions
+order: 20
+document_type: catechism
+title: Review Questions
+language: en
+source:
+    file: sources/review-questions.pdf
+sections:
+    - id: review
+      title: Review
+      blocks:
+          - id: first-question
+            type: pair
+            question: Why is the complete document kept visible?
+            answer: Because each contribution depends on its surrounding context.
+            source:
+                pdf_page: 1
+                printed_page: &#x27;1&#x27;</code></pre>
+</section>
+<section class="doc" id="docs-user-reference-endpoints-md">
+<h1>The endpoints</h1>
+<p>The browser build&#x27;s server answers four <code>GET</code> endpoints, each under <code>src/routes/api/</code>. Each request loads and validates the library again from the folder the server was started in, as <a href="#docs-user-manual-library-md">the library manual</a> gives. A library that cannot be loaded makes each endpoint fail, and the validator&#x27;s message is logged in the server&#x27;s terminal.</p>
+<table>
+<thead><tr>
+<th>Endpoint</th>
+<th>Defined in</th>
+<th>Answer</th>
+</tr></thead>
+<tbody>
+<tr><td><code>/api/catalogue</code></td><td><code>src/routes/api/catalogue/+server.ts</code></td><td>JSON: the list of the library&#x27;s validated documents, in library order</td></tr>
+<tr><td><code>/api/source/&lt;document&gt;</code></td><td><code>src/routes/api/source/[document]/+server.ts</code></td><td>the source PDF of the document with that <code>id</code></td></tr>
+<tr><td><code>/api/answer-image/&lt;document&gt;/&lt;block&gt;</code></td><td><code>src/routes/api/answer-image/[document]/[block]/+server.ts</code></td><td>the <code>answer_image</code> of the pair with that <code>id</code></td></tr>
+<tr><td><code>/api/entry-image/&lt;document&gt;/&lt;entry&gt;/&lt;part&gt;</code></td><td><code>src/routes/api/entry-image/[document]/[entry]/[part]/+server.ts</code></td><td>the image at index <code>&lt;part&gt;</code>, counted from 0, of the <code>content</code> list of the entry with that <code>id</code></td></tr>
+</tbody></table>
+<h2>Headers</h2>
+<table>
+<thead><tr>
+<th>Endpoint</th>
+<th><code>content-type</code></th>
+<th>Other headers</th>
+</tr></thead>
+<tbody>
+<tr><td><code>/api/catalogue</code></td><td><code>application/json</code></td><td></td></tr>
+<tr><td><code>/api/source/...</code></td><td><code>application/pdf</code></td><td><code>content-disposition: inline; filename=&quot;&lt;document&gt;.pdf&quot;</code>, <code>cache-control: private, no-store</code></td></tr>
+<tr><td><code>/api/answer-image/...</code>, <code>/api/entry-image/...</code></td><td><code>image/png</code>, <code>image/jpeg</code> or <code>image/webp</code>, by the file&#x27;s extension</td><td><code>cache-control: private, no-store</code></td></tr>
+</tbody></table>
+<h2>The catalogue&#x27;s JSON</h2>
+<p>Each document of the list has the keys of the document format written in camel case: <code>schemaVersion</code>, <code>id</code>, <code>order</code>, <code>documentType</code>, <code>title</code>, <code>language</code>, <code>source</code> with <code>file</code>, <code>roles</code>, and <code>sections</code>. A section has <code>id</code>, <code>title</code> and <code>entries</code> or <code>blocks</code>. An entry has <code>id</code>, <code>kind</code>, <code>text</code>, <code>content</code>, <code>source</code>, and <code>speaker</code> or <code>roles</code>; its <code>text</code> is the text of its text parts joined by spaces. A block has <code>id</code>, <code>kind</code> (the format&#x27;s <code>type</code>), <code>source</code>, and <code>text</code>, or <code>question</code> with <code>answer</code> or <code>answerImage</code>. A source page has <code>pdfPage</code> and <code>printedPage</code>. The types are in <code>src/lib/data/model.ts</code>.</p>
+<h2>Errors</h2>
+<table>
+<thead><tr>
+<th>Endpoint</th>
+<th>Status and text</th>
+<th>When</th>
+</tr></thead>
+<tbody>
+<tr><td><code>/api/source/...</code></td><td><code>404</code>, <code>Bronbestand niet gevonden.</code></td><td>no document has that <code>id</code></td></tr>
+<tr><td><code>/api/answer-image/...</code></td><td><code>404</code>, <code>Afbeelding niet gevonden.</code></td><td>no such document, or no pair with that <code>id</code> and an <code>answer_image</code></td></tr>
+<tr><td><code>/api/entry-image/...</code></td><td><code>404</code>, <code>Afbeelding niet gevonden.</code></td><td>no such document or entry, no image at that index, or an index that is not a whole number</td></tr>
+</tbody></table>
+<h2>Example</h2>
+<pre><code>curl -s http://127.0.0.1:5173/api/catalogue
+curl -sI http://127.0.0.1:5173/api/source/demonstration-ritual</code></pre>
+<p>With <code>npm run dev</code> running on the fictional library, the first prints the two example documents and the second prints <code>content-type: application/pdf</code>.</p>
+</section>
+<section class="doc" id="docs-user-reference-npm-scripts-md">
+<h1>The npm scripts</h1>
+<p>Every command of Officium is an npm script of <code>package.json</code>, run from the repository root as <code>npm run &lt;script&gt;</code>, or <code>npm test</code> for <code>test</code>.</p>
+<table>
+<thead><tr>
+<th>Script</th>
+<th>Runs</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr><td><code>dev</code></td><td><code>vite dev</code></td><td>the browser build&#x27;s development server on <code>127.0.0.1</code>, port <code>5173</code> unless taken</td></tr>
+<tr><td><code>build</code></td><td><code>vite build</code></td><td>the browser build&#x27;s server into <code>build/</code>, with the Node adapter; run it with <code>node build</code></td></tr>
+<tr><td><code>build:desktop</code></td><td><code>cross-env OFFICIUM_DESKTOP=1 vite build</code></td><td>the desktop build&#x27;s static page into <code>build/</code>; <code>tauri:build</code> runs it</td></tr>
+<tr><td><code>build:oculus</code></td><td><code>vite build --config vite.oculus.config.ts</code></td><td>the oculus app into <code>.oculus/apps/officium/</code></td></tr>
+<tr><td><code>tauri</code></td><td><code>tauri</code></td><td>the Tauri command line, with its own arguments after <code>--</code></td></tr>
+<tr><td><code>tauri:dev</code></td><td><code>tauri dev</code></td><td>the desktop application on the development server</td></tr>
+<tr><td><code>tauri:build</code></td><td><code>tauri build</code></td><td>the public desktop packages</td></tr>
+<tr><td><code>tauri:build:private</code></td><td><code>tauri build --config src-tauri/tauri.private.conf.json</code></td><td>the desktop packages with the ignored <code>rituals/</code> bundled</td></tr>
+<tr><td><code>preview</code></td><td><code>vite preview</code></td><td>Vite&#x27;s preview server</td></tr>
+<tr><td><code>check</code></td><td><code>svelte-kit sync &amp;&amp; svelte-check --tsconfig ./tsconfig.json</code></td><td>the type check of the TypeScript and Svelte files</td></tr>
+<tr><td><code>lint</code></td><td><code>eslint .</code></td><td>ESLint with <code>eslint.config.js</code></td></tr>
+<tr><td><code>test</code></td><td><code>vitest run</code></td><td>vitest over <code>tests/**/*.test.ts</code>: data, reader, server, oculus, architecture, and privacy</td></tr>
+<tr><td><code>test:browser</code></td><td><code>playwright test</code></td><td>Playwright in Chrome over <code>tests/browser/</code>: the app on <code>npm run dev</code> at 127.0.0.1:8793, and the oculus build served under the oculus policy</td></tr>
+<tr><td><code>format</code></td><td><code>prettier --write .</code></td><td>rewrites every file Prettier formats</td></tr>
+<tr><td><code>format:check</code></td><td><code>prettier --check .</code></td><td>fails when a file is not formatted as <code>.prettierrc</code> says</td></tr>
+</tbody></table>
+<p>Before a change is reported as verified, <code>npm test</code>, <code>npm run test:browser</code>, <code>npm run check</code>, <code>npm run lint</code>, <code>npm run build</code>, <code>npm run format:check</code> and <code>npm run build:oculus</code> pass, as the README&#x27;s &quot;Verify&quot; lists.</p>
+<h2>Example</h2>
+<pre><code>npm run build
+node build</code></pre>
+<p>builds the browser server and runs it on <code>0.0.0.0:3000</code>, as <a href="#docs-user-manual-browser-md">the browser manual</a> gives.</p>
+</section>
+<section class="doc" id="docs-user-reference-text-catalogue-md">
+<h1>The text catalogue</h1>
+<p>Every string the interface shows is a key of <code>config/text.yml</code>. The keys are listed in <code>src/lib/data/text.ts</code>, and each build checks the file when it starts: a key that is missing or empty stops the build&#x27;s page with <code>config/text.yml: &lt;key&gt;: expected a nonempty string</code>, and a file that is not a mapping with <code>config/text.yml: expected a mapping</code>. A key the list does not name is ignored. Each key is a string with no default.</p>
+<p>Each build reads the file into its page when it is built, so a changed string is shown after the next build, or at once under <code>npm run dev</code>.</p>
+<table>
+<thead><tr>
+<th>Key</th>
+<th>Value in <code>config/text.yml</code></th>
+<th>Where it is shown</th>
+</tr></thead>
+<tbody>
+<tr><td><code>app.title</code></td><td>Officium</td><td>the page title and the header wordmark</td></tr>
+<tr><td><code>app.subtitle</code></td><td>Gestructureerde documenten bestuderen met behoud van de volledige context.</td><td>the page description of the browser build</td></tr>
+<tr><td><code>library.choose</code></td><td>Kies documentenmap</td><td>the desktop button that opens the folder picker</td></tr>
+<tr><td><code>library.change</code></td><td>Bibliotheek</td><td>the desktop header button that chooses another library</td></tr>
+<tr><td><code>library.loading</code></td><td>Bibliotheek laden...</td><td>the screen while the library loads</td></tr>
+<tr><td><code>library.none_title</code></td><td>Kies uw documentenmap</td><td>the heading of the screen with no document</td></tr>
+<tr><td><code>library.none_body</code></td><td>Selecteer de map die de documenten, bronnen en afbeeldingen bevat.</td><td>the text of the screen with no document, in the browser and desktop builds</td></tr>
+<tr><td><code>library.error_title</code></td><td>De bibliotheek kon niet worden geladen</td><td>the heading of the screen of a library that cannot be loaded</td></tr>
+<tr><td><code>oculus.none_body</code></td><td>Er zijn geen documenten gevonden in rituals/ of examples/rituals/ van deze map.</td><td>the text of the oculus screen with no document</td></tr>
+<tr><td><code>oculus.source_failed</code></td><td>Het bronbestand kon niet worden geopend</td><td>the oculus notice when the source PDF cannot be opened</td></tr>
+<tr><td><code>oculus.state_failed</code></td><td>De leespositie kon niet worden bewaard</td><td>the oculus notice when the reading position cannot be kept</td></tr>
+<tr><td><code>reader.document</code></td><td>Document</td><td>the label of the document selector</td></tr>
+<tr><td><code>reader.role</code></td><td>Rol</td><td>the label of the role selector</td></tr>
+<tr><td><code>reader.ritual</code></td><td>Script</td><td>the kind shown above a role-based document&#x27;s title</td></tr>
+<tr><td><code>reader.catechism</code></td><td>Studiegids</td><td>the kind shown above a question-and-answer document&#x27;s title</td></tr>
+<tr><td><code>reader.contributions</code></td><td>Bijdragen</td><td>the heading of the index of a role-based document</td></tr>
+<tr><td><code>reader.questions</code></td><td>Vragen</td><td>the heading of the index of a question-and-answer document</td></tr>
+<tr><td><code>reader.close</code></td><td>Sluiten</td><td>the button that closes the index or a notice</td></tr>
+<tr><td><code>reader.of</code></td><td>van</td><td>the word between the position and the count in the header</td></tr>
+<tr><td><code>reader.previous</code></td><td>Vorige</td><td>the label of the previous-item arrow</td></tr>
+<tr><td><code>reader.next</code></td><td>Volgende</td><td>the label of the next-item arrow</td></tr>
+<tr><td><code>reader.source</code></td><td>Bron</td><td>the start of a source link&#x27;s accessible name</td></tr>
+<tr><td><code>reader.page</code></td><td>Pagina</td><td>not shown by any view</td></tr>
+<tr><td><code>reader.page_short</code></td><td>p.</td><td>the prefix of a printed page label</td></tr>
+<tr><td><code>reader.pdf_page_short</code></td><td>PDF</td><td>the prefix of a PDF page number</td></tr>
+<tr><td><code>reader.section</code></td><td>Sectie</td><td>the label of the section selector</td></tr>
+<tr><td><code>reader.speech</code></td><td>Gesproken tekst</td><td>the kind of a speech entry</td></tr>
+<tr><td><code>reader.action</code></td><td>Handeling</td><td>the kind of an action entry</td></tr>
+<tr><td><code>reader.direction</code></td><td>Regie</td><td>the kind of a direction entry</td></tr>
+<tr><td><code>reader.text</code></td><td>Toelichting</td><td>the kind of a text entry or block</td></tr>
+<tr><td><code>reader.contribution</code></td><td>Bijdrage</td><td>the badge of a contribution of the selected role</td></tr>
+<tr><td><code>reader.question</code></td><td>Vraag</td><td>the kind of a prompt or a pair</td></tr>
+<tr><td><code>reader.answer</code></td><td>Antwoord</td><td>the label of a pair&#x27;s answer</td></tr>
+<tr><td><code>reader.empty</code></td><td>Voor deze functie zijn geen bijdragen vastgelegd.</td><td>the index of a role with no contribution</td></tr>
+</tbody></table>
+<p>Every value is Dutch. A change of language is a change of these values; the reader lowercases the index heading for the progress in Dutch (<code>toLocaleLowerCase(&#x27;nl&#x27;)</code>, <code>src/lib/views/Reader.svelte</code>).</p>
+<p>The messages of the endpoints, of the desktop application&#x27;s library loader and of the validator are not in the catalogue: they are written in their source files, as <a href="#docs-user-reference-endpoints-md">the endpoint reference</a>, <a href="#docs-user-manual-desktop-md">the desktop manual</a> and <a href="#docs-user-manual-library-md">the library manual</a> give them.</p>
+<h2>Example</h2>
+<p>To show the role selector as <code>Functie</code>:</p>
+<pre><code>reader.role: Functie</code></pre>
+</section>
+<section class="doc" id="docs-user-reference-environment-md">
+<h1>The environment</h1>
+<h2>Environment variables</h2>
+<table>
+<thead><tr>
+<th>Variable</th>
+<th>Read by</th>
+<th>Type and default</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr><td><code>OFFICIUM_DESKTOP</code></td><td><code>svelte.config.js</code></td><td><code>1</code> or unset; unset</td><td><code>1</code> builds the page as static files for the desktop application; <code>npm run build:desktop</code> sets it</td></tr>
+<tr><td><code>HOST</code></td><td>the built server, <code>node build</code> (<code>@sveltejs/adapter-node</code>)</td><td>a host name or address; <code>0.0.0.0</code></td><td>the address the built browser server listens on</td></tr>
+<tr><td><code>PORT</code></td><td>the built server, <code>node build</code> (<code>@sveltejs/adapter-node</code>)</td><td>a port number; <code>3000</code></td><td>the port the built browser server listens on</td></tr>
+</tbody></table>
+<h2>The secrets of the desktop workflow</h2>
+<p><code>.github/workflows/desktop-build.yml</code> reads these repository secrets as environment variables of each job. A package is signed when its platform&#x27;s secrets exist, and is built unsigned otherwise. Signing credentials never belong in the repository.</p>
+<table>
+<thead><tr>
+<th>Secret</th>
+<th>Platform</th>
+<th>What it is</th>
+</tr></thead>
+<tbody>
+<tr><td><code>APPLE_CERTIFICATE</code></td><td>macOS</td><td>the signing certificate</td></tr>
+<tr><td><code>APPLE_CERTIFICATE_PASSWORD</code></td><td>macOS</td><td>its password</td></tr>
+<tr><td><code>APPLE_SIGNING_IDENTITY</code></td><td>macOS</td><td>the signing identity</td></tr>
+<tr><td><code>APPLE_ID</code></td><td>macOS</td><td>the Apple ID of notarization</td></tr>
+<tr><td><code>APPLE_PASSWORD</code></td><td>macOS</td><td>its password</td></tr>
+<tr><td><code>APPLE_TEAM_ID</code></td><td>macOS</td><td>the team of notarization</td></tr>
+<tr><td><code>WINDOWS_CERTIFICATE</code></td><td>Windows</td><td>the Authenticode certificate, base64-encoded PFX</td></tr>
+<tr><td><code>WINDOWS_CERTIFICATE_PASSWORD</code></td><td>Windows</td><td>its password</td></tr>
+<tr><td><code>WINDOWS_TIMESTAMP_URL</code></td><td>Windows</td><td>the timestamp server; Windows signs only when it is set too</td></tr>
+<tr><td><code>LINUX_GPG_PRIVATE_KEY</code></td><td>Linux</td><td>the GPG private key that signs the AppImage and the RPM</td></tr>
+<tr><td><code>LINUX_GPG_KEY_ID</code></td><td>Linux</td><td>the key&#x27;s id</td></tr>
+<tr><td><code>LINUX_GPG_PASSPHRASE</code></td><td>Linux</td><td>its passphrase</td></tr>
+</tbody></table>
+<h2>Example</h2>
+<pre><code>HOST=127.0.0.1 PORT=8080 node build</code></pre>
+<p>runs the built browser server on this machine only, at <code>http://127.0.0.1:8080</code>.</p>
+</section>
+<section class="doc" id="docs-user-feature-map-readme-md">
+<h1>The feature map</h1>
+<p>Each capability of Officium, grouped by part, with its status and the files that show it.</p>
+<ul><li><code>works</code>: the code holds it and a test covers it;</li><li><code>untested</code>: the code holds all of it and no test covers it;</li><li><code>partial</code>: the code holds part of it, and the entry names the part that is missing;</li><li><code>planned</code>: the documentation names it, and no code holds it.</li></ul>
+<h2>The library and its documents</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Test</th>
+</tr></thead>
+<tbody>
+<tr><td>Validate a role-based document: roles, speakers, action roles, entry kinds</td><td>works</td><td><code>src/lib/data/validate.ts</code></td><td><code>tests/data/validate.test.ts</code></td></tr>
+<tr><td>Validate a question-and-answer document: text, prompt and pair blocks, answer or image</td><td>works</td><td><code>src/lib/data/validate.ts</code></td><td><code>tests/data/validate.test.ts</code></td></tr>
+<tr><td>Entries of ordered text and image parts</td><td>works</td><td><code>src/lib/data/validate.ts</code>, <code>src/lib/data/images.ts</code></td><td><code>tests/data/validate.test.ts</code></td></tr>
+<tr><td>Refuse a source or image path that can leave the library</td><td>works</td><td><code>src/lib/data/validate.ts</code>, <code>src/lib/server/catalogue.ts</code></td><td><code>tests/data/validate.test.ts</code>, <code>tests/server/catalogue.test.ts</code></td></tr>
+<tr><td>Directory documents: a <code>document.yaml</code> manifest with ordered section files</td><td>works</td><td><code>src/lib/data/sections.ts</code>, <code>src/lib/data/parse.ts</code></td><td><code>tests/data/sections.test.ts</code>, <code>tests/server/catalogue.test.ts</code>, <code>tests/oculus/library.test.ts</code></td></tr>
+<tr><td>Order the library by <code>order</code>, refuse a duplicate <code>id</code> or <code>order</code></td><td>works</td><td><code>src/lib/data/order.ts</code></td><td><code>tests/data/order.test.ts</code></td></tr>
+<tr><td>Personal documents in <code>rituals/</code> replace the fictional examples</td><td>works</td><td><code>src/lib/server/catalogue.ts</code>, <code>src/lib/oculus/library.ts</code></td><td><code>tests/server/catalogue.test.ts</code>, <code>tests/oculus/library.test.ts</code></td></tr>
+<tr><td>Keep <code>rituals/</code> out of Git</td><td>works</td><td><code>.gitignore</code></td><td><code>tests/privacy.test.ts</code></td></tr>
+<tr><td>Interface strings from <code>config/text.yml</code></td><td>works</td><td><code>src/lib/data/text.ts</code>, <code>config/text.yml</code></td><td><code>tests/browser/reader.spec.ts</code> (asserts the shown labels)</td></tr>
+</tbody></table>
+<h2>The reader</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Test</th>
+</tr></thead>
+<tbody>
+<tr><td>Index the contributions of the selected role, in document order</td><td>works</td><td><code>src/lib/reader/contributions.ts</code>, <code>src/lib/views/Navigation.svelte</code></td><td><code>tests/reader/contributions.test.ts</code>, <code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Index the questions and prompts of a question-and-answer document</td><td>works</td><td><code>src/lib/reader/contributions.ts</code></td><td><code>tests/reader/contributions.test.ts</code>, <code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Highlight the selected role&#x27;s passages in the whole document</td><td>works</td><td><code>src/lib/views/RitualDocument.svelte</code></td><td><code>tests/browser/reader.spec.ts</code>, <code>tests/browser/oculus.spec.ts</code></td></tr>
+<tr><td>Previous and next through the index</td><td>works</td><td><code>src/lib/views/Reader.svelte</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Jump to a section</td><td>works</td><td><code>src/lib/views/Reader.svelte</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Scroll the document while the header and the arrows stay in place</td><td>works</td><td><code>src/lib/views/Reader.svelte</code>, <code>src/app.css</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Open and close the index on a narrow screen</td><td>works</td><td><code>src/lib/views/Reader.svelte</code>, <code>src/app.css</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Keep the reading position in browser storage</td><td>works</td><td><code>src/lib/reader/state.ts</code></td><td><code>tests/reader/state.test.ts</code></td></tr>
+<tr><td>Restore the reading position on start</td><td>works</td><td><code>src/lib/views/Reader.svelte</code></td><td><code>tests/browser/oculus.spec.ts</code> (restores the role and the current item)</td></tr>
+</tbody></table>
+<h2>The browser build</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Test</th>
+</tr></thead>
+<tbody>
+<tr><td>Serve the catalogue at <code>/api/catalogue</code></td><td>works</td><td><code>src/routes/api/catalogue/+server.ts</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Serve the source PDF at <code>/api/source/&lt;document&gt;</code></td><td>works</td><td><code>src/routes/api/source/[document]/+server.ts</code></td><td><code>tests/browser/reader.spec.ts</code></td></tr>
+<tr><td>Serve answer images and entry images</td><td>untested</td><td><code>src/routes/api/answer-image/</code>, <code>src/routes/api/entry-image/</code></td><td>none: <code>tests/server/catalogue.test.ts</code> covers the path lookup, no test requests the endpoints</td></tr>
+<tr><td>Run as a built Node server with <code>node build</code></td><td>untested</td><td><code>svelte.config.js</code></td><td>none</td></tr>
+</tbody></table>
+<h2>The desktop application</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Test</th>
+</tr></thead>
+<tbody>
+<tr><td>Find standalone and directory documents in the chosen folder</td><td>works</td><td><code>src-tauri/src/library.rs</code></td><td>the Rust tests of <code>src-tauri/src/library.rs</code>, run by <code>cargo test</code></td></tr>
+<tr><td>Refuse a path that leaves the chosen folder</td><td>works</td><td><code>src-tauri/src/library.rs</code></td><td>the Rust tests of <code>src-tauri/src/library.rs</code>, run by <code>cargo test</code></td></tr>
+<tr><td>Choose, remember and change the library folder</td><td>untested</td><td><code>src/lib/desktop/library.ts</code>, <code>src/routes/+page.svelte</code></td><td>none</td></tr>
+<tr><td>Open a private build&#x27;s bundled <code>rituals/</code></td><td>untested</td><td><code>src-tauri/src/library.rs</code>, <code>src-tauri/tauri.private.conf.json</code></td><td>none</td></tr>
+<tr><td>Show entry images read from the folder</td><td>untested</td><td><code>src/lib/desktop/library.ts</code>, <code>src-tauri/src/library.rs</code></td><td>none</td></tr>
+<tr><td>Open the source PDF in the default application</td><td>untested</td><td><code>src-tauri/src/library.rs</code></td><td>none</td></tr>
+<tr><td>Packages for macOS, Windows and Linux, signed in CI when the secrets exist</td><td>untested</td><td><code>src-tauri/tauri.*.conf.json</code>, <code>.github/workflows/desktop-build.yml</code></td><td>none</td></tr>
+</tbody></table>
+<h2>The oculus app</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Test</th>
+</tr></thead>
+<tbody>
+<tr><td>Build as an oculus root app with no inline script</td><td>works</td><td><code>vite.oculus.config.ts</code>, <code>src/oculus/</code></td><td><code>tests/browser/oculus.spec.ts</code></td></tr>
+<tr><td>Read the root key from the app&#x27;s address</td><td>works</td><td><code>src/lib/oculus/address.ts</code></td><td><code>tests/oculus/address.test.ts</code></td></tr>
+<tr><td>Read the library through the file bridge, with images put into the page</td><td>works</td><td><code>src/lib/oculus/library.ts</code></td><td><code>tests/oculus/library.test.ts</code></td></tr>
+<tr><td>Open the source PDF in the file viewer at its page</td><td>works</td><td><code>src/oculus/App.svelte</code>, <code>src/lib/oculus/library.ts</code></td><td><code>tests/browser/oculus.spec.ts</code>, <code>tests/oculus/library.test.ts</code></td></tr>
+<tr><td>Keep the reading position per tab through the bridge</td><td>works</td><td><code>src/oculus/App.svelte</code></td><td><code>tests/browser/oculus.spec.ts</code></td></tr>
+<tr><td>Follow the oculus theme</td><td>works</td><td><code>src/oculus/theme.css</code></td><td><code>tests/browser/oculus.spec.ts</code></td></tr>
+<tr><td>Show a refused source, a refused state and an unreadable library</td><td>works</td><td><code>src/oculus/App.svelte</code></td><td><code>tests/browser/oculus.spec.ts</code></td></tr>
+</tbody></table>
+<h2>Publishing</h2>
+<table>
+<thead><tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Code</th>
+<th>Where it is named</th>
+</tr></thead>
+<tbody>
+<tr><td>Show the library on a WordPress site with the Simple Membership plugin, to logged-in members only</td><td>planned</td><td>none</td><td><code>README.md</code>, &quot;Publishing to a WordPress membership site (planned)&quot;</td></tr>
+</tbody></table>
+</section>
+</main>
+</body>
+</html>

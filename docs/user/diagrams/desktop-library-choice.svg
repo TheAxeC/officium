@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 643" width="640" height="643" role="img" aria-label="How the desktop application picks its library. Boxes: The desktop application starts (code of one build); Is a library folder remembered? (a check); Does the build bundle rituals/? (a check); Show the folder picker (code of one build); Load that folder as the library (code of one build).">
+<title>How the desktop application picks its library. Boxes: The desktop application starts (code of one build); Is a library folder remembered? (a check); Does the build bundle rituals/? (a check); Show the folder picker (code of one build); Load that folder as the library (code of one build).</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f46e5"/></marker></defs>
+<rect x="0" y="0" width="640" height="643" rx="10" fill="#f8fafc" stroke="#64748b"/>
+<path d="M386.6,102 L386.6,148" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M386.6,194 L460.1,271 L460.1,317 L446.4,394 L446.4,428 L366.7,475" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M386.6,194 L313.1,271" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M313.1,317 L400.4,394 L400.4,428 L366.7,475" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M313.1,317 L253.4,394" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M253.4,428 L366.7,475" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="279.6" y="56" width="214" height="46" rx="8" fill="#eceff3" stroke="#64748b" stroke-width="1.5"/>
+<text x="386.6" y="75.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">The desktop application</text>
+<text x="386.6" y="89.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">starts</text>
+<rect x="279.6" y="148" width="214" height="46" rx="23" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="386.6" y="167.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">Is a library folder</text>
+<text x="386.6" y="181.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">remembered?</text>
+<rect x="206.1" y="271" width="214" height="46" rx="23" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="313.1" y="290.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">Does the build bundle</text>
+<text x="313.1" y="304.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">rituals/?</text>
+<rect x="146.4" y="394" width="214" height="34" rx="8" fill="#eceff3" stroke="#64748b" stroke-width="1.5"/>
+<text x="253.4" y="414.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">Show the folder picker</text>
+<rect x="259.7" y="475" width="214" height="46" rx="8" fill="#eceff3" stroke="#64748b" stroke-width="1.5"/>
+<text x="366.7" y="494.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">Load that folder as the</text>
+<text x="366.7" y="508.4" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a" font-weight="400" text-anchor="middle">library</text>
+<text x="453.8" y="236.1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">yes</text>
+<text x="322.6" y="236.1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">no</text>
+<text x="387.2" y="359.1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">yes</text>
+<text x="255.9" y="359.1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">no</text>
+<text x="276" y="462.5" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round" paint-order="stroke">chosen</text>
+<text x="16" y="573" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569" font-weight="700" text-anchor="start">HOW TO READ THE FIGURE</text>
+<rect x="16" y="587" width="28" height="14" rx="4" fill="#eceff3" stroke="#64748b" stroke-width="1.5"/>
+<text x="56" y="598" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#0f172a" font-weight="400" text-anchor="start">Grey box: a step of the desktop application</text>
+<rect x="16" y="607" width="28" height="14" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="56" y="618" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#0f172a" font-weight="400" text-anchor="start">Rounded box: a check</text>
+</svg>

@@ -7,3 +7,4 @@ rituals/
 src-tauri/gen/
 src-tauri/target/
 .oculus/apps/
+docs/user/manual.html

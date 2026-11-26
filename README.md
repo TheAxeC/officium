@@ -1,10 +1,16 @@
 # Officium
 
-Officium is a local reader for studying structured documents. It keeps the complete document visible while indexing and highlighting the spoken passages and assigned actions of a selected role. It also supports ordered study material made from explanatory text, prompts, and question-and-answer pairs.
+Officium is a local reader for studying structured documents. It keeps the complete document visible while indexing and highlighting the spoken passages and assigned actions of a selected role. It also supports ordered study material made from explanatory text, prompts, and question-and-answer pairs. It runs in a browser, as a desktop application for macOS, Windows, and Linux, and as an app in the oculus workbench.
 
 The public repository contains the application, schema validator, tests, and fictional examples. Personal documents remain in an ignored local library and are never required to build the public application.
 
+## What it looks like
+
 ![Officium showing a fictional training script with role-based navigation](assets/officium-reader.png)
+
+The three builds share the views, the reader and the data code under `src/lib/`; each build only finds the library and opens the source PDF in its own way:
+
+![The three builds of Officium over the shared view, reader and data code](docs/user/diagrams/architecture.svg)
 
 ## Run
 
@@ -17,9 +23,18 @@ npm run dev
 
 Open the address printed by Vite. The browser version loads personal documents from `rituals/` when they exist and otherwise loads the fictional documents from `examples/rituals/`.
 
+To run the built browser server instead of the development server:
+
+```sh
+npm run build
+node build
+```
+
+`npm run build` writes the server to `build/` with the Node adapter, and `node build` runs `build/index.js`. [The browser manual](docs/user/manual/browser.md) gives the address, the endpoints and where a refused document is reported.
+
 ## Desktop application
 
-Officium uses Tauri to build native applications for macOS, Windows, and Linux while retaining the Svelte interface. Install the current stable Rust toolchain and the platform prerequisites listed by Tauri, then run:
+Officium uses Tauri to build native applications for macOS, Windows, and Linux while retaining the Svelte interface. Install the current stable Rust toolchain (1.77.2 or later) and the platform prerequisites listed by Tauri, then run:
 
 ```sh
 npm run tauri:dev
@@ -53,16 +68,7 @@ The app reads the library through oculus's file bridge, from `rituals/` and, wit
 
 A changed app asks for approval again, unless it was approved with "Keep approved while I edit". Run `npm run build:oculus` again after changing the interface.
 
-## Publishing to a WordPress membership site (planned)
-
-This section describes a planned feature that is not built yet. Officium would be shown on a WordPress site that uses the Simple Membership plugin, for logged-in members only. The login cookie of the site is sent only to the site's own host, so the library is served from the site itself and not from a subdomain or a separate Node server.
-
-1. An export step on the author's machine loads the library with the existing validator and writes a catalogue file, the source PDFs, and the images to an output directory that Git ignores.
-2. The author uploads that directory by SFTP to a directory that the web server does not serve to the public.
-3. A WordPress plugin kept in this repository, without any library content, provides the catalogue, source PDF, answer image, and entry image endpoints. Each endpoint serves a file only to a logged-in Simple Membership member or to a WordPress administrator. The plugin can limit each document to specific membership levels.
-4. A static build of the application, made with its own build mode, fetches the library from those endpoints. A shortcode shows the application in an iframe on a page of the member portal.
-
-The exported library is private content and never belongs in Git. Members with a permitted level, WordPress administrators, and anyone with file access to the web host can read it.
+[The desktop manual](docs/user/manual/desktop.md) and [the oculus manual](docs/user/manual/oculus.md) give each build in full.
 
 ## Add personal documents
 
@@ -70,7 +76,7 @@ Create `rituals/` at the repository root and put source PDFs in `rituals/sources
 
 Use the fictional files under `examples/rituals/` as format references. Do not place personal content under `examples/` or another tracked directory.
 
-When at least one valid document exists below `rituals/`, Officium shows only those personal documents. Without personal documents, it shows the fictional examples.
+When `rituals/` holds at least one document, the browser build and the oculus app show only the personal documents, and a document the validator refuses stops the library from loading until it is corrected. Without personal documents, they show the fictional examples.
 
 ## YAML structure
 
@@ -282,6 +288,18 @@ text: |
     Second line.
 ```
 
+[The document format reference](docs/user/reference/document-format.md) lists every key with its type and whether it is required, and [the library manual](docs/user/manual/library.md) gives each error the validator reports.
+
+## Where to look
+
+- [docs/README.md](docs/README.md): the documentation index, with the manual pages, the reference pages, the feature map and the commands that rebuild the generated files. `docs/user/manual.html` holds the same pages in one file for reading offline.
+- `src/lib/data/`: the document model and the validator every build uses.
+- `src/lib/reader/` and `src/lib/views/`: the contribution and question index, the reading position and the Svelte views.
+- `src/routes/`: the browser build's page and its endpoints. `src-tauri/` and `src/lib/desktop/`: the desktop application. `src/oculus/` and `src/lib/oculus/`: the oculus app.
+- `config/text.yml`: every string the interface shows.
+- `examples/rituals/`: the fictional documents, the format reference for your own.
+- `tests/`: the vitest suites by layer (`data/`, `reader/`, `server/`, `oculus/`, with `architecture.test.ts` and `privacy.test.ts`), and the Playwright suites under `tests/browser/`.
+
 ## Verify
 
 ```sh
@@ -294,7 +312,36 @@ npm run format:check
 npm run build:oculus
 ```
 
-The privacy test checks the ignore rule and fails when Git reports a tracked path below `rituals/`.
+| Command                | What it checks                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `npm test`             | vitest over `tests/`: data, reader, server, oculus, architecture, and privacy                                         |
+| `npm run test:browser` | Playwright in Chrome: the app on `npm run dev` at 127.0.0.1:8793, and the oculus build served under the oculus policy |
+| `npm run check`        | `svelte-kit sync` and `svelte-check`                                                                                  |
+| `npm run lint`         | `eslint .`                                                                                                            |
+| `npm run build`        | `vite build` with the Node adapter                                                                                    |
+| `npm run format:check` | `prettier --check .`                                                                                                  |
+| `npm run build:oculus` | `vite build` of the oculus app into `.oculus/apps/officium/`                                                          |
+
+The desktop application's Rust code is checked with:
+
+```sh
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+No npm script and no job of the workflow runs it.
+
+The privacy test checks the ignore rule and fails when Git reports a tracked path below `rituals/`. The architecture test fails when a file of the data layer imports reader, view or server code, when a file of the reader imports view or server code, or when a TypeScript, JavaScript, Svelte, CSS, YAML or Markdown file outside the generated folders reaches 1,000 lines.
+
+## Publishing to a WordPress membership site (planned)
+
+This section describes a planned feature that is not built yet. Officium would be shown on a WordPress site that uses the Simple Membership plugin, for logged-in members only. The login cookie of the site is sent only to the site's own host, so the library is served from the site itself and not from a subdomain or a separate Node server.
+
+1. An export step on the author's machine loads the library with the existing validator and writes a catalogue file, the source PDFs, and the images to an output directory that Git ignores.
+2. The author uploads that directory by SFTP to a directory that the web server does not serve to the public.
+3. A WordPress plugin kept in this repository, without any library content, provides the catalogue, source PDF, answer image, and entry image endpoints. Each endpoint serves a file only to a logged-in Simple Membership member or to a WordPress administrator. The plugin can limit each document to specific membership levels.
+4. A static build of the application, made with its own build mode, fetches the library from those endpoints. A shortcode shows the application in an iframe on a page of the member portal.
+
+The exported library is private content and never belongs in Git. Members with a permitted level, WordPress administrators, and anyone with file access to the web host can read it.
 
 ## License
 
