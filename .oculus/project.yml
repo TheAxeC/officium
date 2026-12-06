@@ -9,6 +9,10 @@ next: ''
 links: []
 code_availability:
   status: deposited
+  visibility: public
   url: "https://github.com/TheAxeC/officium"
+  repo: officium
+  description: "A local-first Svelte and Tauri reader for studying structured scripts and question-and-answer documents by role."
+  topics: [cross-platform, desktop-app, document-reader, local-first, rust, study-tool, svelte, tauri, typescript, yaml]
 reproduced:
   status: none
